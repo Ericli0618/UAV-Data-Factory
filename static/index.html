@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UAV Data Factory</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">SYNTHETIC INSPECTION LAB</span><h1>无人机巡检数据工厂</h1></div>
+    <div id="comfyStatus" class="status neutral">RunningHub 待配置</div>
+  </header>
+  <main>
+    <section class="panel hero">
+      <div><h2>从缺陷计划到可训练数据</h2><p>布局先行、标注同源、过程可追溯。导入现有 ComfyUI API 工作流即可开始。</p></div>
+      <div class="metrics"><div><b id="jobCount">0</b><span>任务</span></div><div><b id="acceptedCount">0</b><span>有效样本</span></div><div><b id="runningCount">0</b><span>运行中</span></div></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="section-title"><div><span>01</span><h2>生成任务</h2></div><button id="healthBtn" class="ghost">检测连接</button></div>
+        <form id="jobForm">
+          <label>生成后端<select id="backend"><option value="runninghub">RunningHub工作台工作流</option><option value="comfy">本地ComfyUI</option></select></label>
+          <div id="runninghubFields">
+            <label>RunningHub API地址（不要填工作流网址）<input id="runninghubUrl" value="https://www.runninghub.cn"></label>
+            <label>API Key<input id="runninghubApiKey" type="password" autocomplete="off" placeholder="仅在当前任务运行期间使用，不写入磁盘"></label>
+            <div class="row"><label>Workflow ID<input id="workflowId" placeholder="工作台URL中的数字ID"></label><label>实例类型<select id="instanceType"><option value="default">default（24GB）</option><option value="plus">plus（48GB）</option></select></label></div>
+          </div>
+          <div id="comfyFields" hidden><label>ComfyUI 地址<input id="comfyUrl" value="http://127.0.0.1:8188"></label></div>
+          <div class="row"><label>样本数<input id="samples" type="number" min="1" max="10000" value="10"></label><label>基础 seed<input id="baseSeed" type="number" value="20260716"></label></div>
+          <div class="row"><label>宽度<input id="width" type="number" value="1024"></label><label>高度<input id="height" type="number" value="1024"></label></div>
+          <label>缺陷类别（逗号分隔）<input id="classes" value="绝缘子破损,销钉缺失,异物悬挂"></label>
+          <div class="row"><label>最小相对尺寸<input id="sizeMin" type="number" step="0.01" value="0.02"></label><label>最大相对尺寸<input id="sizeMax" type="number" step="0.01" value="0.08"></label></div>
+          <label>正向提示词<textarea id="positive" rows="3">high altitude UAV inspection photograph, realistic transmission infrastructure, {defect}, natural lighting, telephoto lens</textarea></label>
+          <label>负向提示词<textarea id="negative" rows="2">illustration, CGI, duplicate structures, deformed equipment, text, watermark</textarea></label>
+          <label class="file">导入工作台导出的API工作流JSON（用于读取节点）<input id="workflowFile" type="file" accept="application/json,.json"><span id="workflowName">RunningHub模式下可选；请按JSON确认节点编号</span></label>
+          <label>动态输入绑定<textarea id="bindings" rows="7">{
+  "positive_prompt": {"node": "6", "input": "text"},
+  "negative_prompt": {"node": "7", "input": "text"},
+  "seed": {"node": "3", "input": "seed"},
+  "mask": {"node": "12", "input": "image"}
+}</textarea></label>
+          <button class="primary" type="submit">启动生成任务</button>
+          <p id="formMessage" class="message"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-title"><div><span>02</span><h2>任务队列</h2></div><button id="refreshBtn" class="ghost">刷新</button></div>
+        <div id="jobs" class="jobs"><div class="empty">还没有生成任务</div></div>
+      </section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

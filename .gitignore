@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/jobs/
+.build-tools/
+build/
+dist/
+release/
+*.spec

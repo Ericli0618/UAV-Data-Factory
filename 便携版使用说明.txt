@@ -1,0 +1,46 @@
+无人机巡检数据工厂 - 便携版
+================================
+
+一、Windows免安装版
+
+如果目录中有 UAV-Data-Factory.exe，直接双击它即可。无需安装Python或ComfyUI。
+程序会自动打开 http://127.0.0.1:8765，生成数据保存在 data\jobs。
+使用RunningHub时，只需填写API Key、自己工作台的Workflow ID和节点绑定。
+
+二、源码便携版（仅在没有EXE时使用）
+
+把本压缩包解压到 ComfyUI_windows_portable 旁边：
+
+  D:\AI\
+    ComfyUI_windows_portable\
+    UAV数据工厂\
+
+三、启动顺序
+
+1. 先按原来的方式启动 ComfyUI。
+2. 确认浏览器能打开 http://127.0.0.1:8188。
+3. 双击本目录中的“启动数据工厂.bat”。
+4. 浏览器打开 http://127.0.0.1:8765。
+5. 点击“检测连接”。
+
+四、如果提示找不到 Python
+
+在本目录打开 PowerShell，执行：
+
+  .\run.ps1 -ComfyPath "D:\AI\ComfyUI_windows_portable"
+
+也可以直接指定 Python：
+
+  .\run.ps1 -PythonPath "D:\AI\ComfyUI_windows_portable\python_embeded\python.exe"
+
+五、工作流
+
+需要在 ComfyUI 中将生图工作流保存为 API Format JSON，然后在数据工厂页面导入。
+根据实际工作流节点编号修改正向提示词、负向提示词、seed 和 mask 的绑定。
+
+六、注意事项
+
+- 数据工厂窗口与 ComfyUI 窗口在生成期间都不能关闭。
+- 默认 ComfyUI 地址是 http://127.0.0.1:8188。
+- 生成结果保存在 data\jobs 目录。
+- 两台电脑的 ComfyUI 模型、自定义节点和工作流需要保持兼容。

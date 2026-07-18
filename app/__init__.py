@@ -1,0 +1,2 @@
+"""UAV synthetic data factory."""
+
