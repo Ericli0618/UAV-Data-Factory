@@ -14,7 +14,7 @@ Set-Location -LiteralPath $root
   main.py
 
 $appFolder = Join-Path $root "dist\UAV-Data-Factory"
-Copy-Item -Force (Join-Path $root "便携版使用说明.txt") (Join-Path $appFolder "使用说明.txt")
+Copy-Item -Force (Join-Path $root "PORTABLE_README.txt") (Join-Path $appFolder "README.txt")
 $dataFolder = Join-Path $appFolder "data\jobs"
 New-Item -ItemType Directory -Force -Path $dataFolder | Out-Null
 

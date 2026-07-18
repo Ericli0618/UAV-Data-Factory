@@ -16,6 +16,8 @@
 UAV-Data-Factory.exe
 ```
 
+压缩包中的`README.txt`包含团队成员使用说明。
+
 程序会自动打开 <http://127.0.0.1:8765>。使用RunningHub模式时，不需要安装Python、ComfyUI或显卡环境；只需要网络、RunningHub API Key、自己的Workflow ID和正确的节点绑定。
 
 关闭EXE所在的黑色窗口即可停止程序。生成数据保存在EXE同目录的`data/jobs`。
